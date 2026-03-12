@@ -1,5 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { TeacherDto } from './dtos/teacher.dto';
+import { CreateTeacherDto } from './dtos/request/createTeacher.teacher.dto';
 
 @Injectable()
 export class TeachersService {
@@ -25,5 +26,15 @@ export class TeachersService {
   async findByIds(ids: string[]): Promise<TeacherDto[]> {
     const set = new Set(ids);
     return this.teachers.filter(t => set.has(t.id));
+  }
+
+  async createTeacher(createTeacherDto: CreateTeacherDto): Promise<TeacherDto> {
+    const newTeacher: TeacherDto = {
+      id: `t${this.teachers.length + 1}`,
+      name: createTeacherDto.name,
+      subject: createTeacherDto.subject,
+    }
+    this.teachers.push(newTeacher);
+    return newTeacher;
   }
 }

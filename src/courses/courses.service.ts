@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { CourseDto } from './dtos/course.dto';
 import { TeachersService } from '../teachers/teachers.service';
+import { CreateCourseDto } from './dtos/request/createCourse.course.dto';
 
 @Injectable()
 export class CoursesService {
@@ -42,4 +43,16 @@ export class CoursesService {
       teachers: (course.teacherIds || []).map(id => teacherById.get(id)).filter(Boolean),
     }));
   }
+
+    async createCourse(createCourseDto: CreateCourseDto): Promise<CourseDto> {
+    const newCourse: CourseDto = {
+      id: `c${this.courses.length + 1}`,
+      title: createCourseDto.title,
+      teacherIds: createCourseDto.teacherIds || [],
+      description: createCourseDto.description || 'New course description',
+    };
+    this.courses.push(newCourse);
+    return newCourse;
+  }
 }
+
