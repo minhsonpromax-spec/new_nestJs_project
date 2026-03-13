@@ -1,12 +1,14 @@
-import { IsArray, IsString } from "class-validator";
+import { IsArray, IsString, IsOptional } from "class-validator";
 
 export class CreateCourseDto {
   @IsString()
   title: string;
 
+  @IsOptional()
   @IsString()
-  description?: string;
+  code?: string;
 
+  @IsOptional()
   @IsArray()
-  teacherIds?: string[];
+  teacherIds?: number[];
 }

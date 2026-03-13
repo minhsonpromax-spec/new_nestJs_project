@@ -1,0 +1,25 @@
+
+generator client {
+  provider = "school_db"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model Teacher {
+  id      Int      @id @default(autoincrement())
+  name    String
+  email   String   @unique
+
+  courses Course[]
+}
+
+model Course {
+  id       Int       @id @default(autoincrement())
+  title    String
+  code     String?
+
+  teachers Teacher[]
+}

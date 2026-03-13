@@ -1,5 +1,9 @@
+import { IsString, IsEmail } from "class-validator";
+
 export class CreateTeacherDto {
+  @IsString()
   name: string;
-  subject: string;
-  description?: string;
+
+  @IsEmail()
+  email: string;
 }

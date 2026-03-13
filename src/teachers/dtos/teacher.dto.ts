@@ -1,6 +1,6 @@
 export class TeacherDto {
-  id: string;         
+  id: number;
   name: string;
-  subject?: string;
-  email?: string;
+  email: string;
+  courses?: any[]; 
 }

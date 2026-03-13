@@ -6,9 +6,10 @@ import { TeachersModule } from './teachers/teachers.module';
 import { CoursesModule } from './courses/courses.module';
 import { PermissionsGuard } from './common/permissions/permissions.guard';
 import { FakeUserMiddleware } from './common/middleware/fake-user.middleware';
+import { PrismaModule } from './prisma/prisma.module';
 
 @Module({
-  imports: [TeachersModule, CoursesModule],
+  imports: [PrismaModule, TeachersModule, CoursesModule],
   controllers: [AppController],
   providers: [
     AppService,
